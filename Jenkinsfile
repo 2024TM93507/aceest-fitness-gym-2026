@@ -10,19 +10,19 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh 'pip install -r requirements.txt'
+                sh 'pip3 install -r requirements.txt'
             }
         }
 
         stage('Lint') {
             steps {
-                sh 'flake8 app.py --max-line-length=120 --count --show-source --statistics'
+                sh 'python3 -m flake8 app.py --max-line-length=120 --count --show-source --statistics'
             }
         }
 
         stage('Run Tests') {
             steps {
-                sh 'pytest test_app.py -v'
+                sh 'python3 -m pytest test_app.py -v'
             }
         }
 
