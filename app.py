@@ -1,5 +1,5 @@
 """
-ACEest Fitness & Gym - Flask Web Application
+Aceest Fitness & Gym - Flask Web Application
 A fitness and gym management system built with Flask.
 Provides endpoints for program management, client management,
 calorie estimation, BMI calculation, and progress tracking.

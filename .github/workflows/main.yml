@@ -1,4 +1,4 @@
-name: ACEest Fitness CI/CD Pipeline
+name: Aceest Fitness CI/CD Pipeline
 
 on:
   push:

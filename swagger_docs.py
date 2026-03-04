@@ -1,5 +1,5 @@
 """
-Swagger documentation configuration for ACEest Fitness & Gym API
+Swagger documentation configuration for Aceest Fitness & Gym API
 """
 
 from flasgger import Swagger
@@ -23,10 +23,10 @@ swagger_config = {
 swagger_template = {
     "swagger": "2.0",
     "info": {
-        "title": "ACEest Fitness & Gym API",
+        "title": "Aceest Fitness & Gym API",
         "description": "A comprehensive fitness and gym management system API",
         "contact": {
-            "responsibleOrganization": "ACEest Fitness & Gym",
+            "responsibleOrganization": "Aceest Fitness & Gym",
             "responsibleDeveloper": "DevOps Team",
         },
         "version": "1.0.0"

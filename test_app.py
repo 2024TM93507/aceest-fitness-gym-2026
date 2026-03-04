@@ -1,5 +1,5 @@
 """
-Comprehensive Pytest suite for the ACEest Fitness & Gym Flask application.
+Comprehensive Pytest suite for the Aceest Fitness & Gym Flask application.
 Tests cover: helper functions, all API endpoints, edge cases, and error handling.
 """
 
@@ -136,7 +136,7 @@ class TestHomeEndpoint:
 
     def test_home_contains_title(self, client):
         resp = client.get("/")
-        assert b"ACEest" in resp.data
+        assert b"Aceest" in resp.data
 
 
 class TestHealthEndpoint:

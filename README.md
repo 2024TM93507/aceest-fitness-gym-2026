@@ -1,4 +1,4 @@
-# ACEest Fitness & Gym - CI/CD Pipeline
+# Aceest Fitness & Gym - CI/CD Pipeline
 
 A Flask-based fitness and gym management web application with a fully automated CI/CD pipeline using GitHub Actions, Docker, and Jenkins.
 
@@ -9,7 +9,7 @@ A Flask-based fitness and gym management web application with a fully automated 
 
 ## Application Overview
 
-ACEest Fitness & Gym is a web application that provides:
+Aceest Fitness & Gym is a web application that provides:
 
 - **Fitness Programs** - Fat Loss, Muscle Gain, and Beginner programs with workout and nutrition plans
 - **Calorie Estimator** - Calculates daily calorie targets based on body weight and selected program
