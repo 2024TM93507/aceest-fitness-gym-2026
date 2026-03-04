@@ -173,24 +173,6 @@ The Jenkins pipeline performs the BUILD phase with these stages:
 
 ---
 
-## Version History
-
-The application evolved through multiple versions:
-
-| Version | Description |
-|---------|-------------|
-| 1.0 | Basic tkinter program viewer with workout/diet display |
-| 1.1 | Added client profile inputs, calorie calculation, save/reset |
-| 1.1.2 | Client list table, CSV export, matplotlib charts |
-| 2.0.1 | SQLite database integration for persistent storage |
-| 2.2.1 | Added matplotlib progress chart visualization |
-| 2.2.4 | Body metrics, workout logging, BMI calculator, analytics |
-| 3.1.2 | Login system, AI program generator, PDF reports |
-| 3.2.4 | Refactored architecture with modular DB init |
-| **Flask** | **Converted to Flask web app for CI/CD deployment** |
-
----
-
 ## Technologies Used
 
 - **Python 3.11** - Core language
