@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACEest Fitness &amp; Gym</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #1a1a1a; color: #fff; }
+        header { background: #d4af37; color: #000; text-align: center; padding: 20px; }
+        header h1 { font-size: 2em; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        h2 { color: #d4af37; margin-bottom: 15px; }
+        .programs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: #2a2a2a; border-left: 4px solid #d4af37; border-radius: 6px; padding: 20px; }
+        .card h3 { color: #d4af37; margin-bottom: 10px; }
+        .card pre { white-space: pre-wrap; font-size: 0.9em; color: #ccc; }
+        .section { margin-top: 40px; }
+        .endpoints { list-style: none; }
+        .endpoints li { background: #2a2a2a; margin: 8px 0; padding: 12px 16px; border-radius: 4px; font-family: monospace; }
+        .method { color: #2ecc71; font-weight: bold; margin-right: 10px; }
+        footer { text-align: center; padding: 20px; color: #666; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ACEest Functional Fitness &amp; Gym</h1>
+        <p>Strength &bull; Performance &bull; Consistency</p>
+    </header>
+
+    <div class="container">
+        <section class="section">
+            <h2>Fitness Programs</h2>
+            <div class="programs">
+                {% for name, prog in programs.items() %}
+                <div class="card">
+                    <h3>{{ name }}</h3>
+                    <h4>Workout Plan</h4>
+                    <pre>{{ prog.workout }}</pre>
+                    <h4 style="margin-top:12px;">Nutrition Plan</h4>
+                    <pre>{{ prog.diet }}</pre>
+                    <p style="margin-top:10px; color:#d4af37;">
+                        Calorie Factor: {{ prog.calorie_factor }} kcal/kg
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>API Endpoints</h2>
+            <ul class="endpoints">
+                <li><span class="method">GET</span> /programs - List all programs</li>
+                <li><span class="method">GET</span> /programs/&lt;name&gt; - Program details</li>
+                <li><span class="method">GET</span> /calories?weight=70&amp;program=Fat Loss (FL) - Calorie estimate</li>
+                <li><span class="method">GET</span> /bmi?weight=70&amp;height=175 - BMI calculator</li>
+                <li><span class="method">GET</span> /clients - List clients</li>
+                <li><span class="method">POST</span> /clients - Add a client (JSON body)</li>
+                <li><span class="method">GET</span> /clients/&lt;name&gt; - Client profile</li>
+                <li><span class="method">POST</span> /clients/&lt;name&gt;/progress - Log progress</li>
+                <li><span class="method">GET</span> /clients/&lt;name&gt;/progress - View progress</li>
+                <li><span class="method">GET</span> /health - Health check</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p>ACEest Fitness &amp; Gym &copy; 2026 | DevOps CI/CD Assignment</p>
+    </footer>
+</body>
+</html>

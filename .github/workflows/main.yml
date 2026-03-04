@@ -1,0 +1,46 @@
+name: ACEest Fitness CI/CD Pipeline
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint with flake8
+        run: |
+          flake8 app.py --max-line-length=120 --count --show-source --statistics
+          flake8 test_app.py --max-line-length=120 --count --show-source --statistics
+
+      - name: Run Pytest suite
+        run: pytest test_app.py -v
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: build-and-test
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t aceest-fitness-gym:latest .
+
+      - name: Run tests inside Docker container
+        run: |
+          docker run --rm aceest-fitness-gym:latest python -m pytest test_app.py -v
