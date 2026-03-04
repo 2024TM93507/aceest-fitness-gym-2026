@@ -28,7 +28,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t aceest-fitness-gym:latest .'
+                sh '/usr/local/bin/docker build -t aceest-fitness-gym:latest .'
             }
         }
     }
