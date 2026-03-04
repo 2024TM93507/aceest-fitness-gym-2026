@@ -1,0 +1,15 @@
+Get All Fitness Programs
+---
+tags:
+  - Programs
+responses:
+  200:
+    description: List of all available fitness programs
+    schema:
+      type: object
+      properties:
+        programs:
+          type: array
+          items:
+            type: string
+          example: ["Fat Loss (FL)", "Muscle Gain (MG)", "Beginner (BG)"]

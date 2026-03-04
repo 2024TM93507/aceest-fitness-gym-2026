@@ -6,8 +6,13 @@ calorie estimation, BMI calculation, and progress tracking.
 """
 
 from flask import Flask, request, jsonify, render_template
+from flasgger import swag_from
+from swagger_docs import init_swagger
 
 app = Flask(__name__)
+
+# Initialize Swagger documentation
+swagger = init_swagger(app)
 
 # ---------------------------------------------------------------------------
 # Data Store: Fitness Programs
@@ -125,6 +130,7 @@ def home():
 
 
 @app.route("/programs", methods=["GET"])
+@swag_from('swagger_docs/programs.yml')
 def programs():
     """Return all fitness programs."""
     return jsonify({"programs": list_programs()})
@@ -140,6 +146,7 @@ def program_detail(program_name):
 
 
 @app.route("/calories", methods=["GET"])
+@swag_from('swagger_docs/calories.yml')
 def calories():
     """Calculate estimated daily calories.
     Query params: weight (float), program (str)
@@ -262,6 +269,7 @@ def add_progress(client_name):
 
 
 @app.route("/health", methods=["GET"])
+@swag_from('swagger_docs/health.yml')
 def health():
     """Health-check endpoint for CI/CD pipelines."""
     return jsonify({"status": "healthy"})
@@ -271,4 +279,4 @@ def health():
 # Entry Point
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5002, debug=True)

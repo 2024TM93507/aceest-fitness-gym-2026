@@ -1,0 +1,43 @@
+Calculate Daily Calorie Requirements
+---
+tags:
+  - Calculations
+parameters:
+  - name: weight
+    in: query
+    type: number
+    format: float
+    required: true
+    description: Body weight in kilograms
+    example: 70.5
+  - name: program
+    in: query
+    type: string
+    required: true
+    description: Fitness program name
+    enum: ["Fat Loss (FL)", "Muscle Gain (MG)", "Beginner (BG)"]
+    example: "Fat Loss (FL)"
+responses:
+  200:
+    description: Calculated daily calorie requirement
+    schema:
+      type: object
+      properties:
+        weight:
+          type: number
+          format: float
+          example: 70.5
+        program:
+          type: string
+          example: "Fat Loss (FL)"
+        calories:
+          type: integer
+          example: 1551
+  400:
+    description: Invalid weight or program name
+    schema:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Invalid weight or program name"

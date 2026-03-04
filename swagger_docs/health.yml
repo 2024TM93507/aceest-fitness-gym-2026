@@ -1,0 +1,13 @@
+Health Check Endpoint
+---
+tags:
+  - Health
+responses:
+  200:
+    description: Service is healthy and running
+    schema:
+      type: object
+      properties:
+        status:
+          type: string
+          example: "healthy"
