@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Clone Repository') {
             steps {
-                git branch: 'main', url: 'https://github.com/<YOUR_GITHUB_USERNAME>/aceest-fitness-gym.git'
+                git branch: 'main', url: 'https://github.com/2024TM93507/aceest-fitness-gym.git'
             }
         }
 
