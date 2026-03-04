@@ -28,7 +28,12 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh '/usr/local/bin/docker build -t aceest-fitness-gym:latest .'
+                sh """
+                    export DOCKER_CONFIG=/tmp/.docker
+                    mkdir -p /tmp/.docker
+                    echo '{}' > /tmp/.docker/config.json
+                    /usr/local/bin/docker build -t aceest-fitness-gym:latest .
+                """
             }
         }
     }
